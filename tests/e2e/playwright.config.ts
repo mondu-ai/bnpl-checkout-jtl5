@@ -1,5 +1,10 @@
 import { defineConfig } from '@playwright/test';
 
+const SHOP_URL = process.env.SHOP_URL;
+if (!SHOP_URL) {
+  throw new Error('Set SHOP_URL to the shop under test');
+}
+
 export default defineConfig({
   testDir: './tests',
   timeout: 60_000,
@@ -9,7 +14,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
-    baseURL: 'https://jtl5-ivan-local.casa-kuhl.de',
+    baseURL: SHOP_URL,
     ignoreHTTPSErrors: true,
     screenshot: 'only-on-failure',
     locale: 'de-DE',

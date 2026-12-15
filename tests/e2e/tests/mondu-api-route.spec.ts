@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const BASE_URL = 'https://jtl5-ivan-local.casa-kuhl.de';
+const BASE_URL = process.env.SHOP_URL || '';
 
 test.describe('PT-3766: /mondu-api route does not crash', () => {
   test('GET /mondu-api returns 200, not 500', async ({ request }) => {
